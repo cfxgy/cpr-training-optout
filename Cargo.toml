@@ -1,0 +1,38 @@
+[package]
+name = "codex-proxy-plugin-training-optout"
+version = "0.2.1"
+edition = "2021"
+license = "MIT"
+publish = false
+autotests = false
+rust-version = "1.99.1"
+
+[lib]
+name = "training_optout"
+path = "src/lib.rs"
+
+[[bin]]
+name = "training-optout"
+path = "src/main.rs"
+
+[dependencies]
+gateway-plugin-sdk = { git = "https://github.com/zyycn/codex-proxy-rs.git", rev = "886aff35b546ec9e4a405ce9611882ebeb0b2c40", features = ["io"] }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.150"
+tokio = { version = "1.52.3", default-features = false, features = ["io-std", "macros", "rt", "sync", "time"] }
+
+[lints.rust]
+warnings = "deny"
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "deny", priority = 10 }
+redundant_clone = { level = "deny", priority = 9 }
+needless_collect = { level = "deny", priority = 8 }
+
+[profile.release]
+debug = false
+strip = "symbols"
+lto = false
+codegen-units = 1
+panic = "abort"

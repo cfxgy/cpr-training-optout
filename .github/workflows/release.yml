@@ -1,0 +1,40 @@
+name: Build and publish
+on:
+  push:
+    tags: ['v0.2.1']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.99.1 --profile minimal
+      - run: cargo test && cargo build && python3 smoke.py
+      - run: |
+          cargo install --locked --git https://github.com/zyycn/codex-proxy-rs.git --rev 886aff35b546ec9e4a405ce9611882ebeb0b2c40 codex-proxy-plugin-cli
+          cpr-plugin package --manifest plugin.json --binary target/debug/training-optout --target x86_64-unknown-linux-gnu --output-dir out
+          cd out
+          sha256sum -c *.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: out/*
+  publish:
+    if: github.ref == 'refs/tags/v0.2.1'
+    needs: build
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux
+          path: out
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v0.2.1 out/* --repo "$GITHUB_REPOSITORY" --verify-tag --title "训练数据退出 v0.2.1" --notes "适配 CPR 3.67.0 / Linux x86_64。手动提交并保存操作回执。提交成功不代表已核实上游开关。"

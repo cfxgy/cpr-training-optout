@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="./app.css"></head><body>
+<main><header><h2>训练数据退出</h2><button id="reload">刷新列表</button></header>
+<p>仅列出已启用的 OpenAI OAuth 账号。提交后请求关闭 ChatGPT 的「为所有人改进模型」，不更改 Codex 环境设置。</p>
+<section><label><input type="checkbox" id="all"> 全选</label><span id="count"></span></section>
+<div id="rows"></div>
+<footer><span role="status" id="msg"></span><button id="run" disabled>关闭训练分享</button></footer>
+<p>仅手动执行。仅保存每个账号最近一次提交的回执，不代表实时开关状态。请在 ChatGPT 的数据控制中核实。</p>
+</main><script src="./app.js"></script></body></html>

@@ -1,0 +1,42 @@
+{
+  "configurationSchema": {
+    "additionalProperties": false,
+    "properties": {},
+    "type": "object"
+  },
+  "contributes": {
+    "management": {
+      "version": 2
+    }
+  },
+  "description": "手动提交所选 ChatGPT 账号的训练退出请求",
+  "displayName": "训练数据退出",
+  "engines": {
+    "codex-proxy-rs": "=3.67.0"
+  },
+  "license": "MIT",
+  "main": "bin/training-optout",
+  "manifestVersion": 2,
+  "name": "training-optout",
+  "publisher": "cfxgy",
+  "runtime": "trustedProcess",
+  "version": "0.2.1",
+  "resources": {
+    "web/app.css": "text/css",
+    "web/index.html": "text/html",
+    "web/app.js": "text/javascript"
+  },
+  "state": [
+    {
+      "namespace": "receipts",
+      "schemaVersion": 1,
+      "schema": {
+        "type": "object"
+      },
+      "maximumBytes": 4194304,
+      "maximumRecords": 10000,
+      "maximumValueBytes": 1024,
+      "migratesFrom": []
+    }
+  ]
+}
