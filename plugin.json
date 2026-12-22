@@ -14,14 +14,15 @@
   "engines": {
     "codex-proxy-rs": "=3.67.0"
   },
-  "license": "MIT",
+  "license": "LicenseRef-MITNC-1.0",
   "main": "bin/training-optout",
   "manifestVersion": 2,
   "name": "training-optout",
   "publisher": "cfxgy",
   "runtime": "trustedProcess",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "resources": {
+    "LICENSE": "text/plain",
     "web/app.css": "text/css",
     "web/index.html": "text/html",
     "web/app.js": "text/javascript"

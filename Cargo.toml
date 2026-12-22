@@ -1,8 +1,8 @@
 [package]
 name = "codex-proxy-plugin-training-optout"
-version = "0.2.1"
+version = "0.2.2"
 edition = "2021"
-license = "MIT"
+license-file = "LICENSE"
 publish = false
 autotests = false
 rust-version = "1.99.1"

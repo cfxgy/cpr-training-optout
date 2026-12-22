@@ -1,7 +1,7 @@
 name: Build and publish
 on:
   push:
-    tags: ['v0.2.1']
+    tags: ['v0.2.2']
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,6 +18,7 @@ jobs:
       - run: |
           cargo install --locked --git https://github.com/zyycn/codex-proxy-rs.git --rev 886aff35b546ec9e4a405ce9611882ebeb0b2c40 codex-proxy-plugin-cli
           cpr-plugin package --manifest plugin.json --binary target/debug/training-optout --target x86_64-unknown-linux-gnu --output-dir out
+          tar -xOf out/*.tar.gz LICENSE | cmp - LICENSE
           cd out
           sha256sum -c *.sha256
       - uses: actions/upload-artifact@v4
@@ -25,7 +26,7 @@ jobs:
           name: linux
           path: out/*
   publish:
-    if: github.ref == 'refs/tags/v0.2.1'
+    if: github.ref == 'refs/tags/v0.2.2'
     needs: build
     permissions:
       contents: write
@@ -37,4 +38,4 @@ jobs:
           path: out
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create v0.2.1 out/* --repo "$GITHUB_REPOSITORY" --verify-tag --title "训练数据退出 v0.2.1" --notes "适配 CPR 3.67.0 / Linux x86_64。手动提交并保存操作回执。提交成功不代表已核实上游开关。"
+        run: gh release create v0.2.2 out/* --repo "$GITHUB_REPOSITORY" --verify-tag --title "训练数据退出 v0.2.2" --notes "本版采用 MIT + NO CLAUDE（MITNC-1.0），安装包包含 LICENSE。v0.2.1 保留原 MIT 许可声明。适配 CPR 3.67.0 / Linux x86_64。手动提交并保存操作回执。提交成功不代表已核实上游开关。"
