@@ -75,3 +75,14 @@ fn validate(){
  assert!(accepted(200,br#"{"success":true}"#));
  assert!(!accepted(403,br#"{"success":true}"#));
 }
+
+#[test]
+fn packaged_host_compatibility() {
+    let Ok(host) = std::env::var("CPR_HOST") else { return };
+    let bytes = std::fs::read("packaged.json").unwrap();
+    let manifest: gateway_plugin_sdk::Manifest = serde_json::from_slice(&bytes).unwrap();
+    manifest.package_for(&host.parse().unwrap(), "linux", "x86_64").unwrap();
+    for unsupported in ["3.62.0", "3.68.0-rc.5", "3.68.0", "4.0.0"] {
+        assert!(manifest.package_for(&unsupported.parse().unwrap(), "linux", "x86_64").is_err());
+    }
+}

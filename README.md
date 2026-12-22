@@ -5,9 +5,9 @@
 **在 Codex Proxy RS 中批量提交 ChatGPT 训练退出请求，逐个核对账号回执。**
 
 [![Release](https://img.shields.io/github/v/release/cfxgy/cpr-training-optout?color=167759&label=Release)](https://github.com/cfxgy/cpr-training-optout/releases/latest)
-[![Build and publish](https://github.com/cfxgy/cpr-training-optout/actions/workflows/release.yml/badge.svg?branch=v0.2.2)](https://github.com/cfxgy/cpr-training-optout/actions/workflows/release.yml)
-[![CPR 3.67.0](https://img.shields.io/badge/CPR-3.67.0-2563eb)](plugin.json)
-[![Linux x86_64](https://img.shields.io/badge/Linux-x86__64-475569)](https://github.com/cfxgy/cpr-training-optout/releases/tag/v0.2.2)
+[![Build and publish](https://github.com/cfxgy/cpr-training-optout/actions/workflows/release.yml/badge.svg?branch=v0.2.3)](https://github.com/cfxgy/cpr-training-optout/actions/workflows/release.yml)
+[![CPR 3.63–3.68 RC](https://img.shields.io/badge/CPR-3.63_to_3.68_RC-2563eb)](plugin.json)
+[![Linux x86_64](https://img.shields.io/badge/Linux-x86__64-475569)](https://github.com/cfxgy/cpr-training-optout/releases/tag/v0.2.3)
 
 [下载安装包](https://github.com/cfxgy/cpr-training-optout/releases/latest) · [快速开始](#快速开始) · [回执说明](#回执说明) · [权限与数据](#权限与数据) · [报告问题](https://github.com/cfxgy/cpr-training-optout/issues)
 
@@ -28,33 +28,35 @@
 
 ### 1. 确认兼容性
 
-| 项目 | v0.2.2 要求 |
+| 项目 | v0.2.3 要求 |
 | --- | --- |
-| CPR 宿主 | **3.67.0**，当前[插件清单](plugin.json)限定此版本 |
+| CPR 宿主 | 正式版 **3.63.0 至 3.67.0**，候选版 **3.68.0-rc.1 至 rc.4** |
 | 运行平台 | Linux x86_64，指运行 CPR 的服务器 |
 | 账号 | 已启用的 OpenAI OAuth 账号 |
 | 插件标识 | `cfxgy.training-optout` |
 
+[兼容性测试](.github/workflows/release.yml) 使用各版本 SDK 校验同一个安装包，并运行模拟宿主测试。未逐一部署真实 CPR 实例。3.68.0 正式版及后续版本尚未纳入范围。
+
 ### 2. 下载并校验
 
-从 [v0.2.2 发布页](https://github.com/cfxgy/cpr-training-optout/releases/tag/v0.2.2) 的 **Assets** 下载以下两个文件，放在同一目录。GitHub 自动生成的 **Source code** 压缩包不能直接安装。
+从 [v0.2.3 发布页](https://github.com/cfxgy/cpr-training-optout/releases/tag/v0.2.3) 的 **Assets** 下载以下两个文件，放在同一目录。GitHub 自动生成的 **Source code** 压缩包不能直接安装。
 
 | 文件 | 用途 |
 | --- | --- |
-| [插件安装包 · .tar.gz](https://github.com/cfxgy/cpr-training-optout/releases/download/v0.2.2/cfxgy.training-optout-0.2.2-x86_64-unknown-linux-gnu.tar.gz) | 原样上传到 CPR，无需解压 |
-| [SHA-256 校验文件](https://github.com/cfxgy/cpr-training-optout/releases/download/v0.2.2/cfxgy.training-optout-0.2.2-x86_64-unknown-linux-gnu.tar.gz.sha256) | 检查安装包是否完整 |
+| [插件安装包 · .tar.gz](https://github.com/cfxgy/cpr-training-optout/releases/download/v0.2.3/cfxgy.training-optout-0.2.3-x86_64-unknown-linux-gnu.tar.gz) | 原样上传到 CPR，无需解压 |
+| [SHA-256 校验文件](https://github.com/cfxgy/cpr-training-optout/releases/download/v0.2.3/cfxgy.training-optout-0.2.3-x86_64-unknown-linux-gnu.tar.gz.sha256) | 检查安装包是否完整 |
 
 在 Linux 下载目录执行以下命令，确认输出为 `OK` 后再安装。
 
 ```bash
-sha256sum -c cfxgy.training-optout-0.2.2-x86_64-unknown-linux-gnu.tar.gz.sha256
+sha256sum -c cfxgy.training-optout-0.2.3-x86_64-unknown-linux-gnu.tar.gz.sha256
 ```
 
 <details>
 <summary>在 Windows 上使用 PowerShell 校验</summary>
 
 ```powershell
-$file = 'cfxgy.training-optout-0.2.2-x86_64-unknown-linux-gnu.tar.gz'
+$file = 'cfxgy.training-optout-0.2.3-x86_64-unknown-linux-gnu.tar.gz'
 $expected = ((Get-Content "$file.sha256" -Raw) -split '\s+')[0]
 if ((Get-FileHash $file -Algorithm SHA256).Hash -ne $expected) {
     throw '校验失败，请重新下载安装包和校验文件'

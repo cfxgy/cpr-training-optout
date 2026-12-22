@@ -12,7 +12,7 @@
   "description": "手动提交所选 ChatGPT 账号的训练退出请求",
   "displayName": "训练数据退出",
   "engines": {
-    "codex-proxy-rs": "=3.67.0"
+    "codex-proxy-rs": ">=3.63.0, <=3.68.0-rc.4"
   },
   "license": "LicenseRef-MITNC-1.0",
   "main": "bin/training-optout",
@@ -20,7 +20,7 @@
   "name": "training-optout",
   "publisher": "cfxgy",
   "runtime": "trustedProcess",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "resources": {
     "LICENSE": "text/plain",
     "web/app.css": "text/css",

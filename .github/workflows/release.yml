@@ -1,7 +1,7 @@
 name: Build and publish
 on:
   push:
-    tags: ['v0.2.2']
+    tags: ['v0.2.3']
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,9 +25,54 @@ jobs:
         with:
           name: linux
           path: out/*
-  publish:
-    if: github.ref == 'refs/tags/v0.2.2'
+  compatibility:
     needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - host: "3.63.0"
+            rev: "c394aa48e9cee5b2246928eeb7748fe2a14486cb"
+          - host: "3.64.0"
+            rev: "a3d14082b777eac3e34b27509dcf5839b2532361"
+          - host: "3.65.0"
+            rev: "11fe2359ebc75bc03c1ff7227e5ef9c3146d6a29"
+          - host: "3.66.0"
+            rev: "6481662f93f88dc9afe699d9507b7df8c063b11c"
+          - host: "3.67.0"
+            rev: "886aff35b546ec9e4a405ce9611882ebeb0b2c40"
+          - host: "3.68.0-rc.1"
+            rev: "77ee32405995bcc3a3085c40dbf59dcd4ba5d126"
+          - host: "3.68.0-rc.2"
+            rev: "1daa2338eb1b8461b6dbdd9a4772eab344f3cf19"
+          - host: "3.68.0-rc.3"
+            rev: "b43c562f32dc636616dc476996f78cc806f4dfdb"
+          - host: "3.68.0-rc.4"
+            rev: "bba94881d03dd4c0559a30f7bcbe3b5e1573175e"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux
+          path: out
+      - run: rustup toolchain install 1.99.1 --profile minimal
+      - name: Validate the release manifest with the host SDK
+        env:
+          CPR_HOST: ${{ matrix.host }}
+          SDK_REV: ${{ matrix.rev }}
+        run: |
+          sed -i "s/886aff35b546ec9e4a405ce9611882ebeb0b2c40/$SDK_REV/" Cargo.toml
+          tar -xOf out/*.tar.gz plugin.json > packaged.json
+          cargo test
+          cargo build
+          python3 smoke.py
+  publish:
+    if: github.ref == 'refs/tags/v0.2.3'
+    needs: [build, compatibility]
     permissions:
       contents: write
     runs-on: ubuntu-24.04
@@ -38,4 +83,4 @@ jobs:
           path: out
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create v0.2.2 out/* --repo "$GITHUB_REPOSITORY" --verify-tag --title "训练数据退出 v0.2.2" --notes "本版采用 MIT + NO CLAUDE（MITNC-1.0），安装包包含 LICENSE。v0.2.1 保留原 MIT 许可声明。适配 CPR 3.67.0 / Linux x86_64。手动提交并保存操作回执。提交成功不代表已核实上游开关。"
+        run: gh release create v0.2.3 out/* --repo "$GITHUB_REPOSITORY" --verify-tag --title "训练数据退出 v0.2.3" --notes "支持 CPR 3.63.0 至 3.67.0 正式版及 3.68.0-rc.1 至 rc.4，Linux x86_64。通过各版本 SDK 安装清单校验和模拟宿主测试，未逐一实机验证。保留 MITNC-1.0 许可。"
